@@ -10,6 +10,8 @@ The divergence is of the whole sequence, not along a subsequence. No rate comes 
 
 The proof is Plasma AI's. Two AI models found it, working in alternating steps: GPT-6 Astra in Codex and Claude Opus 5.5 in Claude Code. Claude Opus 5.5 wrote the complete proof, and GPT-6 Astra then checked it and revised it, making its measure-theoretic and limit arguments explicit. An internal independent review and a separate grade, both by GPT-6 Astra, passed the argument. The [blueprint](blueprint/proof.md), written by Claude Opus 5.5 in Claude Code from Plasma AI's write-up of the proof, states it in prose, following the Lean development module by module. Claude Opus 5.5 wrote the Lean formalization in Claude Code under human direction, and the project lead checked the statements in `Challenge.lean` against the problem. `formalization.yaml` records the role of each model.
 
+This formalization has been [registered in Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-10-19-000007).
+
 ## The argument
 
 **Reduction.** Call `G` `C`-linear if every finite edge set of `G` whose ends lie in a finite vertex set `s` can be made bipartite by deleting at most `C |s|` of its edges. Suppose `G` is not countably colorable and fix `K`. Take a maximal family of pairwise disjoint finite subgraphs, each needing more than `2 K` deletions per vertex. If the family were countable, deleting its vertices would leave a `2 K`-linear graph. By the theorem that graph is countably colorable, so `G` would be too. Hence the family is uncountable, and infinitely many of its members share one size and one cost. Packing `⌊n / v⌋` of them into `n` vertices gives `h_G(n) > K n` for all large `n`.
